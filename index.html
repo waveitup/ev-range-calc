@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EV Matrix Mobile // Cyber Teal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Cohesive Futuristic Tech Palette: Cyber Teal & Dark Slate */
+            --bg-dark: #0b0f17;
+            --card-bg: #141b27;
+            --inner-bg: #1e2635;
+            --border-glow: #243146;
+            
+            /* Unified Accents (Shades of Electric Teal & Aqua Cyan) */
+            --teal-bright: #00f2fe;
+            --teal-glow: rgba(0, 242, 254, 0.12);
+            --teal-dark: #00b4d8;
+            --grad-teal: linear-gradient(135deg, #00f2fe 0%, #0077b6 100%);
+            
+            --text-main: #ffffff;
+            --text-dim: #8492a6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            padding-top: env(safe-area-inset-top, 20px);
+            padding-bottom: env(safe-area-inset-bottom, 20px);
+            justify-content: space-between;
+        }
+
+        /* Top Cohesive Visualizer HUD */
+        .telemetry-hud {
+            background: linear-gradient(145deg, #161f2e, #0e141f);
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 16px 32px rgba(0, 242, 254, 0.05);
+            border-radius: 24px;
+            padding: 24px 16px;
+            text-align: center;
+            margin-bottom: 20px;
+            position: sticky;
+            top: 12px;
+            z-index: 10;
+        }
+
+        .hud-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-dim);
+            margin-bottom: 4px;
+        }
+
+        .range-counter {
+            font-size: 4.2rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            color: var(--teal-bright);
+            text-shadow: 0 4px 20px rgba(0, 242, 254, 0.3);
+            line-height: 1;
+            margin-bottom: 18px;
+        }
+
+        .range-counter span {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-left: 2px;
+            letter-spacing: 0;
+            color: var(--teal-bright);
+        }
+
+        .hud-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid rgba(0, 242, 254, 0.1);
+            padding-top: 14px;
+            gap: 4px;
+        }
+
+        .hud-grid-block {
+            text-align: center;
+        }
+
+        .hud-grid-label {
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .hud-grid-value {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Form Controls Container */
+        .form-scroller {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex-grow: 1;
+            justify-content: center;
+            max-width: 480px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .input-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .input-profile {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        /* Cohesive Icon Enclosures matching the palette */
+        .icon-wrapper {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: var(--teal-glow);
+            border: 1px solid rgba(0, 242, 254, 0.18);
+            color: var(--teal-bright);
+        }
+
+        .icon-wrapper svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .input-label-text {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        /* Controls Layout Architecture */
+        .stepper-control-hub {
+            display: flex;
+            align-items: center;
+            background: var(--inner-bg);
+            border-radius: 12px;
+            padding: 4px;
+            border: 1px solid var(--border-glow);
+            max-width: 160px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-align: center;
+            outline: none;
+            padding: 2px;
+        }
+
+        .stepper-action-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: background 0.1s;
+            color: var(--text-main);
+        }
+
+        .stepper-action-btn:active {
+            background: rgba(0, 242, 254, 0.2);
+        }
+
+        .stepper-action-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Segmented Profile Card */
+        .segmented-profile-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 14px;
+        }
+
+        .segmented-header {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-dim);
+            margin-bottom: 12px;
+            padding-left: 4px;
+        }
+
+        .segmented-pills-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: var(--inner-bg);
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid var(--border-glow);
+        }
+
+        .profile-pill {
+            background: transparent;
+            border: none;
+            color: var(--text-dim);
+            padding: 12px 4px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .profile-pill.active {
+            background: var(--teal-bright);
+            color: var(--bg-dark);
+            box-shadow: 0 4px 12px rgba(0, 242, 254, 0.2);
+        }
+
+        /* Unified Action Button */
+        .action-runway-wrapper {
+            padding-top: 20px;
+            max-width: 480px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .btn-execute-computation {
+            width: 100%;
+            background: var(--grad-teal);
+            border: none;
+            color: #ffffff;
+            padding: 18px;
+            border-radius: 20px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 24px rgba(0, 119, 182, 0.3);
+            transition: transform 0.1s ease, box-shadow 0.1s;
+        }
+
+        .btn-execute-computation:active {
+            transform: scale(0.97);
+            box-shadow: 0 4px 12px rgba(0, 119, 182, 0.1);
+        }
+
+        /* Utility Hide Spinners */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="telemetry-hud">
+        <div class="hud-title">Estimated Range</div>
+        <div class="range-counter" id="rangeResult">0<span>km</span></div>
+        
+        <div class="hud-grid">
+            <div class="hud-grid-block">
+                <div class="hud-grid-label">Voltage</div>
+                <div class="hud-grid-value" id="telemetryVolt">0V</div>
+            </div>
+            <div class="hud-grid-block">
+                <div class="hud-grid-label">Capacity</div>
+                <div class="hud-grid-value" id="telemetryWh">0Wh</div>
+            </div>
+            <div class="hud-grid-block">
+                <div class="hud-grid-label">Runtime</div>
+                <div class="hud-grid-value" id="telemetryHours">0m</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-scroller">
+        
+        <div class="input-card">
+            <div class="input-profile">
+                <div class="icon-wrapper">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                        <polygon points="13 8 9 13 12 13 11 16 15 11 12 11 13 8" fill="currentColor" stroke="none"/>
+                    </svg>
+                </div>
+                <div class="input-label-text">Motor (Watts)</div>
+            </div>
+            <div class="stepper-control-hub">
+                <button class="stepper-action-btn" onclick="stepInput('motorInput', -50)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-minus"><path d="M5 12h14"/></svg>
+                </button>
+                <input type="number" id="motorInput" value="250">
+                <button class="stepper-action-btn" onclick="stepInput('motorInput', 50)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="input-card">
+            <div class="input-profile">
+                <div class="icon-wrapper">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers"><path d="m12 3-10 5 10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+                </div>
+                <div class="input-label-text">Batteries (12V)</div>
+            </div>
+            <div class="stepper-control-hub">
+                <button class="stepper-action-btn" onclick="stepInput('qtyInput', -1)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-minus"><path d="M5 12h14"/></svg>
+                </button>
+                <input type="number" id="qtyInput" value="4">
+                <button class="stepper-action-btn" onclick="stepInput('qtyInput', 1)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="input-card">
+            <div class="input-profile">
+                <div class="icon-wrapper">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-battery-charging"><path d="M15 7h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/><path d="M6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1"/><path d="m11 7-3 5h4l-3 5"/><line x1="22" x2="22" y1="11" y2="13"/></svg>
+                </div>
+                <div class="input-label-text">Capacity (Ah)</div>
+            </div>
+            <div class="stepper-control-hub">
+                <button class="stepper-action-btn" onclick="stepInput('ahInput', -1)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-minus"><path d="M5 12h14"/></svg>
+                </button>
+                <input type="number" id="ahInput" value="4" step="any">
+                <button class="stepper-action-btn" onclick="stepInput('ahInput', 1)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="segmented-profile-card">
+            <div class="segmented-header">Riding Mode</div>
+            <div class="segmented-pills-row">
+                <button class="profile-pill" id="speedLow" onclick="selectProfileMode(0.4, 20)">Eco</button>
+                <button class="profile-pill active" id="speedMed" onclick="selectProfileMode(0.7, 35)">Cruise</button>
+                <button class="profile-pill" id="speedHigh" onclick="selectProfileMode(1.0, 50)">Sport</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="action-runway-wrapper">
+        <button class="btn-execute-computation" onclick="computeLiveMatrixTelemetry()">
+            Check Range
+        </button>
+    </div>
+
+    <script>
+        // DOM Elements
+        const motorInput = document.getElementById('motorInput');
+        const qtyInput = document.getElementById('qtyInput');
+        const ahInput = document.getElementById('ahInput');
+
+        const telemetryVolt = document.getElementById('telemetryVolt');
+        const telemetryWh = document.getElementById('telemetryWh');
+        const telemetryHours = document.getElementById('telemetryHours');
+        const rangeResult = document.getElementById('rangeResult');
+
+        // State Core Configuration Properties
+        let currentLoadFactor = 0.7;
+        let activeSpeedKmh = 35;
+
+        // Custom Adaptive Micro Increments
+        function stepInput(targetId, rateDelta) {
+            const inputField = document.getElementById(targetId);
+            let activeVal = parseFloat(inputField.value) || 0;
+            let outputSum = activeVal + rateDelta;
+            if (outputSum < 0) outputSum = 0;
+            
+            inputField.value = targetId === 'ahInput' ? outputSum : Math.round(outputSum);
+        }
+
+        // Active Segment Controller Array Mutator
+        function selectProfileMode(loadFactor, designKmh) {
+            currentLoadFactor = loadFactor;
+            activeSpeedKmh = designKmh;
+
+            ['speedLow', 'speedMed', 'speedHigh'].forEach(btnId => document.getElementById(btnId).classList.remove('active'));
+            if(loadFactor === 0.4) document.getElementById('speedLow').classList.add('active');
+            if(loadFactor === 0.7) document.getElementById('speedMed').classList.add('active');
+            if(loadFactor === 1.0) document.getElementById('speedHigh').classList.add('active');
+        }
+
+        // Mathematical Processing Matrix Run Logic
+        function computeLiveMatrixTelemetry() {
+            const parsedWatts = parseFloat(motorInput.value) || 0;
+            const parsedBatteryQty = parseFloat(qtyInput.value) || 0;
+            const parsedAhCapacity = parseFloat(ahInput.value) || 0;
+
+            if(parsedWatts <= 0 || parsedBatteryQty <= 0 || parsedAhCapacity <= 0) {
+                telemetryVolt.textContent = "0V";
+                telemetryWh.textContent = "0Wh";
+                telemetryHours.textContent = "0m";
+                rangeResult.innerHTML = `0<span>km</span>`;
+                return;
+            }
+
+            const processedVoltage = 12 * parsedBatteryQty;
+            const processedWattHours = processedVoltage * parsedAhCapacity;
+            const absoluteKineticDrainW = parsedWatts * currentLoadFactor;
+            const mechanicalOverheadEfficiencyFactor = 0.85;
+
+            const netCalculatedHours = (processedWattHours / absoluteKineticDrainW) * mechanicalOverheadEfficiencyFactor;
+            const netCalculatedRangeKm = netCalculatedHours * activeSpeedKmh;
+
+            // Split Runtime into strict adaptive hour/minute structures
+            const wholeHours = Math.floor(netCalculatedHours);
+            const remainingMinutes = Math.round((netCalculatedHours - wholeHours) * 60);
+
+            // Conditional runtime syntax output engine mutation block
+            if (wholeHours < 1) {
+                telemetryHours.textContent = `${remainingMinutes}m`;
+            } else {
+                telemetryHours.textContent = `${wholeHours}h${remainingMinutes}m`;
+            }
+
+            // DOM Visual Paint Loop for Range Result Metrics
+            telemetryVolt.textContent = `${processedVoltage.toFixed(0)}V`;
+            telemetryWh.textContent = `${Math.round(processedWattHours).toLocaleString()}Wh`;
+            
+            if (netCalculatedRangeKm >= 1000) {
+                rangeResult.innerHTML = `${Math.round(netCalculatedRangeKm).toLocaleString()}<span>km</span>`;
+            } else {
+                rangeResult.innerHTML = `${netCalculatedRangeKm.toFixed(1)}<span>km</span>`;
+            }
+        }
+    </script>
+</body>
+</html>
